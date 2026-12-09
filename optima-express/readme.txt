@@ -4,10 +4,10 @@ Tags: MLS IDX Search, IDX Plugin, WordPress IDX, Real Estate, Real Estate Search
 Author URI: https://www.ihomefinder.com
 Plugin URI: https://www.ihomefinder.com/idx-plugin-for-wordpress/
 Requires at least: 5.2
-Tested up to: 7.1
+Tested up to: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 9.0.3
+Stable tag: 9.0.4
 Embed real estate property listings, market reports & MLS data on your WordPress site. Responsive design, great SEO & proven lead capture.
 
 
@@ -149,6 +149,9 @@ Please report security bugs found in the source code of the Optima Express plugi
 
 
 == Changelog ==
+
+= 9.0.4 =
+* Fixes IDX pages losing their styling and scripts on WordPress 7.2 for sites using the classic IDX display
 
 = 9.0.3 =
 * Security: fixes cross-site scripting on IDX search, organizer login and listing detail pages
@@ -714,6 +717,9 @@ Please report security bugs found in the source code of the Optima Express plugi
 
 
 == Upgrade Notice ==
+
+= 9.0.4 =
+Fixes missing IDX styling on WordPress 7.2. Updating is recommended; no other action is required.
 
 = 9.0.3 =
 Security update. Updating is recommended; no other action is required.

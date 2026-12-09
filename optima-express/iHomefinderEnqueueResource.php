@@ -72,8 +72,10 @@ class iHomefinderEnqueueResource
             if ($remoteResponse->hasCss()) {
                 $items = $remoteResponse->getCss();
                 foreach ($items as $item) {
-                    $handle = $item->name;
-                    $src = $item->url;
+                    // The items are SimpleXMLElement nodes. WordPress 7.2 prints no tag for a
+                    // source that is not a string, so cast both before handing them over (MAX-5117).
+                    $handle = (string) $item->name;
+                    $src = (string) $item->url;
                     $footer = false;
                     if ((string) $item->position === "footer") {
                         $footer = true;
@@ -84,8 +86,8 @@ class iHomefinderEnqueueResource
             if ($remoteResponse->hasJs()) {
                 $items = $remoteResponse->getJs();
                 foreach ($items as $item) {
-                    $handle = $item->name;
-                    $src = $item->url;
+                    $handle = (string) $item->name;
+                    $src = (string) $item->url;
                     $footer = false;
                     if ((string) $item->position === "footer") {
                         $footer = true;
