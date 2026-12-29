@@ -43,6 +43,19 @@ class iHomefinderUtility
         return $result;
     }
 
+    /**
+     * A Paragraph block or the classic editor saves "&" in a shortcode setting as "&amp;" (imported
+     * content may use "&#038;"). Only "&" is decoded, in one pass, so escaped markup can't become a tag.
+     */
+    public function getShortcodeAttribute($key, $attributes)
+    {
+        $value = $this->getVarFromArray($key, $attributes);
+        if (is_string($value)) {
+            $value = preg_replace("/&(?:amp|#0*38|#x0*26);/i", "&", $value);
+        }
+        return $value;
+    }
+    
     public function getVarFromArray($key, $array)
     {
         $result = null;

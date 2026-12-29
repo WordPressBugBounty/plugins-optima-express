@@ -67,20 +67,9 @@ class iHomefinderAjaxHandler {
             ->addParameter("modal", true);
         $remoteResponse = $remoteRequest->remoteGetRequest();
         $content = $remoteResponse->getBody() . $remoteResponse->getHead();
-
-        // Detect presence of script or style tags
-        $hasScriptOrStyle = preg_match('/<script\b[^>]*>.*?<\/script>/is', $content) ||
-                            preg_match('/<style\b[^>]*>.*?<\/style>/is', $content) ||
-                            preg_match('/<link\b[^>]+rel=["\']?stylesheet["\']?/i', $content);
-    
-        // Hybrid content (HTML + JS/CSS): avoid sanitizing
-        if ($hasScriptOrStyle) {
-            header('Content-Type: text/html');
-            echo $content; // this content it's a mix of HTML and JS
-        } else {
-            header('Content-Type: text/html');
-            echo wp_kses_post($content); // Safe for simple HTML
-        }
+        // Same fixed output path as basicAjaxSubmit (MAX-5051).
+        header('Content-Type: text/html');
+        echo $content;
         wp_die(); //don't remove
     }
     
@@ -191,33 +180,6 @@ class iHomefinderAjaxHandler {
     }
     
     /**
-     * @deprecated
-     */
-    public function getAutocompleteMatches()
-    {
-        $remoteRequest = new iHomefinderRequestor();
-        $remoteRequest
-            ->addParameters($_REQUEST)
-            ->addParameter("requestType", "area-autocomplete");
-        $remoteResponse = $remoteRequest->remoteGetRequest();
-        $content = $remoteResponse->getJson();
-        
-        $hasScriptOrStyle = preg_match('/<script\b[^>]*>.*?<\/script>/is', $content) ||
-                            preg_match('/<style\b[^>]*>.*?<\/style>/is', $content) ||
-                            preg_match('/<link\b[^>]+rel=["\']?stylesheet["\']?/i', $content);
-    
-     
-        if ($hasScriptOrStyle) {
-            header('Content-Type: text/html');
-            echo $content; // this content it's a mix of HTML and JS
-        } else {
-            header('Content-Type: text/html');
-            echo wp_kses_post($content);
-        }
-        wp_die(); //don't remove
-    }
-    
-    /**
      * @param string $requestType
      * @param array  $parameters
      */
@@ -230,21 +192,11 @@ class iHomefinderAjaxHandler {
             ->addParameter("requestType", $requestType);
         $remoteResponse = $remoteRequest->remoteGetRequest();
         $content = $remoteResponse->getBody() . $remoteResponse->getHead();
-
-   
-        $hasScriptOrStyle = preg_match('/<script\b[^>]*>.*?<\/script>/is', $content) ||
-                            preg_match('/<style\b[^>]*>.*?<\/style>/is', $content) ||
-                            preg_match('/<link\b[^>]+rel=["\']?stylesheet["\']?/i', $content);
-    
-  
-        if ($hasScriptOrStyle) {
-            header('Content-Type: text/html');
-            echo $content; // this content it's a mix of HTML and JS
-        } else {
-            header('Content-Type: text/html');
-            echo wp_kses_post($content);
-        }
-
+        // The content is ihf-root's own HTML, which carries scripts (reCAPTCHA, datepicker) and
+        // escapes request input at source, so it is echoed as is. It always takes this one path:
+        // nothing in the request can switch it to another (MAX-5051).
+        header('Content-Type: text/html');
+        echo $content;
         wp_die(); //don't remove
     }
 }

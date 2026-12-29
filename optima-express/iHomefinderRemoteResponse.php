@@ -103,8 +103,9 @@ class iHomefinderRemoteResponse
             $content = "<br />" . $this->response->error . "<br />";
         } elseif (property_exists($this->response, "view")) {
             //success, display the view
-            // Output trusted remote HTML/JS content from iHomefinder service
-            $content = html_entity_decode($this->response->view, null, "UTF-8");
+            // The view arrives as literal HTML (CDATA), with request input already escaped by
+            // ihf-root. Decoding it would turn that escaped input back into markup (MAX-5051).
+            $content = (string) $this->response->view;
         }
         return $content;
     }

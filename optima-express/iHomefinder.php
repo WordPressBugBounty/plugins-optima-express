@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
  * Includes search and listing pages, widgets and shortcodes.
  * Requires an IDX account from iHomefinder.
  * Get a paid account with data from your MLS.
- * Version: 9.0.4
+ * Version: 9.0.5
  * Author: ihomefinder
  * Author URI: http://www.ihomefinder.com
  * License: GPLv2 or later
@@ -358,7 +358,6 @@ add_action("wp_ajax_nopriv_ihf_email_signup", array($ajaxHandler, "emailSignup")
 add_action("wp_ajax_nopriv_ihf_clear_cache", array($ajaxHandler, "clearCache"));
 add_action("wp_ajax_nopriv_ihf_advanced_search_multi_selects", array($ajaxHandler, "advancedSearchMultiSelects")); //@deprecated
 add_action("wp_ajax_nopriv_ihf_advanced_search_fields", array($ajaxHandler, "getAdvancedSearchFormFields")); //@deprecated
-add_action("wp_ajax_nopriv_ihf_area_autocomplete", array($ajaxHandler, "getAutocompleteMatches")); //@deprecated
 
 add_action("wp_ajax_ihf_more_info_request", array($ajaxHandler, "requestMoreInfo"));
 add_action("wp_ajax_ihf_schedule_showing", array($ajaxHandler, "scheduleShowing"));
@@ -381,7 +380,6 @@ add_action("wp_ajax_ihf_clear_cache", array($ajaxHandler, "clearCache"));
 add_action("wp_ajax_ihf_tiny_mce_shortcode_dialog", array($shortcodeSelector, "getShortcodeSelectorContent"));
 add_action("wp_ajax_ihf_advanced_search_multi_selects", array($ajaxHandler, "advancedSearchMultiSelects")); //@deprecated
 add_action("wp_ajax_ihf_advanced_search_fields", array($ajaxHandler, "getAdvancedSearchFormFields")); //@deprecated
-add_action("wp_ajax_ihf_area_autocomplete", array($ajaxHandler, "getAutocompleteMatches")); //@deprecated
 
 // Register IHF full-width template for Divi theme only
 add_filter('theme_page_templates', 'ihf_register_divi_full_width_template', 10, 3);

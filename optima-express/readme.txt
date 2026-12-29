@@ -7,7 +7,7 @@ Requires at least: 5.2
 Tested up to: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 9.0.4
+Stable tag: 9.0.5
 Embed real estate property listings, market reports & MLS data on your WordPress site. Responsive design, great SEO & proven lead capture.
 
 
@@ -149,6 +149,10 @@ Please report security bugs found in the source code of the Optima Express plugi
 
 
 == Changelog ==
+
+= 9.0.5 =
+* Security: fixes cross-site scripting in IDX contact and request forms
+* Security: removes an unused area search action that was open to cross-site scripting
 
 = 9.0.4 =
 * Fixes IDX pages losing their styling and scripts on WordPress 7.2 for sites using the classic IDX display
@@ -717,6 +721,9 @@ Please report security bugs found in the source code of the Optima Express plugi
 
 
 == Upgrade Notice ==
+
+= 9.0.5 =
+Security update. Updating is recommended; no other action is required.
 
 = 9.0.4 =
 Fixes missing IDX styling on WordPress 7.2. Updating is recommended; no other action is required.

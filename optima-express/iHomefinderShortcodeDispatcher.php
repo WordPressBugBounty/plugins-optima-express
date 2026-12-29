@@ -857,7 +857,7 @@ class iHomefinderShortcodeDispatcher
      */
     private function getAttribute($attributes, $key)
     {
-        return iHomefinderUtility::getInstance()->getVarFromArray($key, $attributes);
+        return iHomefinderUtility::getInstance()->getShortcodeAttribute($key, $attributes);
     }
     
     /**
